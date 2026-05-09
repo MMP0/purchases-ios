@@ -1690,6 +1690,7 @@ public extension Purchases {
                   appUserID: configuration.appUserID,
                   observerMode: configuration.observerMode,
                   userDefaults: configuration.userDefaults,
+                  applicationSupportDirectory: configuration.applicationSupportDirectory,
                   platformInfo: configuration.platformInfo,
                   responseVerificationMode: configuration.responseVerificationMode,
                   storeKitVersion: configuration.storeKitVersion,

@@ -46,6 +46,7 @@ import Foundation
     let appUserID: String?
     let observerMode: Bool
     let userDefaults: UserDefaults?
+    let applicationSupportDirectory: URL?
     let storeKitVersion: StoreKitVersion
     let dangerousSettings: DangerousSettings?
     let networkTimeout: TimeInterval
@@ -62,6 +63,7 @@ import Foundation
         self.appUserID = builder.appUserID
         self.observerMode = builder.observerMode
         self.userDefaults = builder.userDefaults
+        self.applicationSupportDirectory = builder.applicationSupportDirectory
         self.storeKitVersion = builder.storeKitVersion
         self.dangerousSettings = builder.dangerousSettings
         self.storeKit1Timeout = builder.storeKit1Timeout
@@ -107,6 +109,7 @@ import Foundation
         }
         private(set) var purchasesAreCompletedBy: PurchasesAreCompletedBy = .revenueCat
         private(set) var userDefaults: UserDefaults?
+        private(set) var applicationSupportDirectory: URL?
         private(set) var dangerousSettings: DangerousSettings?
         private(set) var networkTimeout = Configuration.networkTimeoutDefault
         private(set) var storeKit1Timeout = Configuration.storeKitRequestTimeoutDefault
@@ -202,6 +205,12 @@ import Foundation
          */
         @objc public func with(userDefaults: UserDefaults) -> Builder {
             self.userDefaults = userDefaults
+            return self
+        }
+
+        /// Set `applicationSupportDirectory`.
+        @objc public func with(applicationSupportDirectory: URL) -> Builder {
+            self.applicationSupportDirectory = applicationSupportDirectory
             return self
         }
 
